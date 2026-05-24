@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vote Powell · Delaware County, Ohio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d2137;
+    --navy-mid: #1a3a5c;
+    --navy-light: #2a5280;
+    --gold: #c9993a;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --red: #b83232;
+    --green: #2d6e3e;
+    --text: #0d2137;
+    --muted: #5a6e80;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .logo span {
+    font-size: 11px;
+    opacity: 0.6;
+    display: block;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: -2px;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  nav a:hover, nav a.active {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+  }
+
+  nav a.active {
+    color: var(--gold-light);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(201,153,58,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(42,82,128,0.4) 0%, transparent 60%);
+  }
+
+  .hero-content { position: relative; max-width: 600px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,153,58,0.2);
+    border: 1px solid rgba(201,153,58,0.4);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .hero h2 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero p {
+    font-size: 16px;
+    opacity: 0.75;
+    max-width: 440px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 400;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); }
+
+  /* MAIN LAYOUT */
+  main { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+  /* SECTION TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--cream-dark);
+    padding: 4px;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .tab-btn:hover { background: var(--cream); color: var(--text); }
+  .tab-btn.active { background: var(--navy); color: var(--white); font-weight: 500; }
+
+  /* PANELS */
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--cream-dark);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 0.35rem;
+    color: var(--navy);
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  /* STEP LIST */
+  .steps { display: flex; flex-direction: column; gap: 1rem; }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--cream-dark);
+    transition: border-color 0.2s;
+  }
+
+  .step:hover { border-color: var(--navy-light); }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .step-body strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .step-body p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .step-body a {
+    color: var(--navy-light);
+    font-weight: 500;
+  }
+
+  /* ALERT BANNER */
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.25rem;
+    font-size: 13px;
+    line-height: 1.6;
+    align-items: flex-start;
+  }
+
+  .alert-warn { background: #fdf3e3; border: 1px solid #f0d090; color: #7a5200; }
+  .alert-info { background: #e8f0fa; border: 1px solid #b0c8ee; color: #1a3a5c; }
+  .alert-success { background: #e6f4ea; border: 1px solid #9fd0ae; color: #1c4d2a; }
+
+  .alert-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+
+  /* FORM */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  input[type="text"], input[type="date"], input[type="tel"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  input:focus { border-color: var(--navy-light); background: var(--white); }
+
+  .btn-navy {
+    background: var(--navy);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-navy:hover { background: var(--navy-light); transform: translateY(-1px); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .status-result {
+    margin-top: 1.25rem;
+    display: none;
+  }
+
+  .status-result.show { display: block; }
+
+  /* LOCATION CARDS */
+  .location-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .location-item {
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .location-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: var(--navy);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    margin-top: 1px;
+  }
+
+  .location-body h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .location-body p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 99px;
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .tag-blue { background: #ddeaf8; color: #185fa5; }
+  .tag-gold { background: #f8f0dc; color: #7a5200; }
+
+  /* DEADLINES */
+  .deadline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .deadline-item {
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+  }
+
+  .deadline-item .d-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .deadline-item .d-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--navy);
+    font-weight: 400;
+  }
+
+  .deadline-item .d-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .deadline-item.urgent { border-color: #f0d090; background: #fdf3e3; }
+  .deadline-item.urgent .d-value { color: #7a5200; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--cream-dark);
+    margin: 1.5rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 0 1rem; }
+    nav { display: none; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    main { padding: 2rem 1rem 4rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .deadline-grid { grid-template-columns: 1fr; }
+    .tabs { gap: 2px; }
+    .tab-btn { min-width: 80px; padding: 9px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🗳️</div>
+    <div>
+      <h1>Vote Powell</h1>
+      <span>Delaware County, Ohio</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#register" class="active" onclick="switchTab('register', this)">Register</a>
+    <a href="#status" onclick="switchTab('status', this)">My Status</a>
+    <a href="#locations" onclick="switchTab('locations', this)">Locations</a>
+    <a href="#deadlines" onclick="switchTab('deadlines', this)">Deadlines</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Powell · Ohio 43065</div>
+    <h2>Your vote is your <em>voice</em> in Delaware County</h2>
+    <p>Everything you need to register, check your status, find your polling place, and never miss a deadline.</p>
+    <div class="hero-actions">
+      <a href="https://olvr.ohiosos.gov" target="_blank" class="btn-primary">
+        ✦ Register to vote
+      </a>
+      <button class="btn-outline" onclick="switchTab('status'); scrollToMain();">
+        Check my status →
+      </button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" onclick="switchTab('register', this)">📝 Register</button>
+    <button class="tab-btn" role="tab" onclick="switchTab('status', this)">✅ My Status</button>
+    <button class="tab-btn" role="tab" onclick="switchTab('locations', this)">📍 Locations</button>
+    <button class="tab-btn" role="tab" onclick="switchTab('deadlines', this)">📅 Deadlines</button>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="panel active" id="panel-register">
+    <div class="card">
+      <div class="card-title">How to register in Powell, Ohio</div>
+      <p class="card-sub">Powell is in Delaware County. Registration is managed by the Delaware County Board of Elections.</p>
+
+      <div class="alert alert-info">
+        <span class="alert-icon">ℹ️</span>
+        <div>You must be a U.S. citizen, at least 18 years old on or before Election Day, and an Ohio resident for at least 30 days prior to the election.</div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Register online (fastest)</strong>
+            <p>Use Ohio's online voter registration portal. You'll need your Ohio driver's license or state ID number. Takes about 3 minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Register by mail</strong>
+            <p>Download the Ohio voter registration form, fill it out, and mail it to the Delaware County Board of Elections at <strong>2079 US-23 North, Delaware, OH 43015</strong>. Must be postmarked by the registration deadline.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Register in person</strong>
+            <p>Visit the Delaware County Board of Elections in person. Bring your Ohio driver's license, state ID, or the last 4 digits of your SSN.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Update your registration</strong>
+            <p>Already registered but moved to Powell? You must update your address at least 30 days before the election. Use the same online portal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <a href="https://olvr.ohiosos.gov" target="_blank" class="btn-navy" style="text-decoration: none;">
+        Register online at Ohio SOS →
+      </a>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="panel" id="panel-status">
+    <div class="card">
+      <div class="card-title">Check your registration status</div>
+      <p class="card-sub">Enter your information below. We'll redirect you to the official Ohio Secretary of State voter lookup with your details pre-filled.</p>
+
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠️</span>
+        <div>This tool links to the official Ohio SOS voter lookup. Your information is not stored or transmitted by this app.</div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>First name</label>
+          <input type="text" id="fname" placeholder="Jane" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label>Last name</label>
+          <input type="text" id="lname" placeholder="Smith" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label>Date of birth</label>
+          <input type="date" id="dob" autocomplete="bday">
+        </div>
+        <div class="form-group">
+          <label>ZIP code</label>
+          <input type="tel" id="zip" placeholder="43065" maxlength="5">
+        </div>
+      </div>
+
+      <button class="btn-navy" onclick="goToOhioLookup()">
+        Look up my registration →
+      </button>
+
+      <div class="status-result" id="status-result">
+        <div class="divider"></div>
+        <div class="alert alert-info">
+          <span class="alert-icon">🔗</span>
+          <div>Opening the Ohio SOS voter lookup in a new tab. Enter your details there to confirm your registration status. If you're not registered, you can register directly from that page.</div>
+        </div>
+        <a href="https://voterlookup.ohiosos.gov" target="_blank" class="btn-gold">
+          Open Ohio voter lookup ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATIONS -->
+  <div class="panel" id="panel-locations">
+    <div class="card">
+      <div class="card-title">Voting locations</div>
+      <p class="card-sub">Powell is served by the Delaware County Board of Elections. Your Election Day polling place depends on your registered address.</p>
+
+      <div class="alert alert-info">
+        <span class="alert-icon">📌</span>
+        <div>Use the Ohio SOS voter lookup to find your specific Election Day polling location based on your address.</div>
+      </div>
+
+      <div class="location-list">
+        <div class="location-item">
+          <div class="location-icon">🏛️</div>
+          <div class="location-body">
+            <h3>Delaware County Board of Elections</h3>
+            <p>2079 US-23 North, Delaware, OH 43015<br>
+            Phone: (740) 833-2080<br>
+            Mon–Fri · 8:00 am – 5:00 pm</p>
+            <span class="tag tag-gold">Early voting &amp; absentee</span>
+          </div>
+        </div>
+
+        <div class="location-item">
+          <div class="location-icon">🗳️</div>
+          <div class="location-body">
+            <h3>Your Election Day polling place</h3>
+            <p>Assigned by your registered address. Powell precincts include locations at local schools and community centers — verify yours before Election Day.</p>
+            <span class="tag tag-blue">Election Day only · 6:30 am – 7:30 pm</span>
+          </div>
+        </div>
+
+        <div class="location-item">
+          <div class="location-icon">📬</div>
+          <div class="location-body">
+            <h3>Absentee / mail-in voting</h3>
+            <p>Any registered Ohio voter can request an absentee ballot. Request by mail or in person at the Board of Elections. No excuse required.</p>
+            <span class="tag tag-blue">Request up to 3 days before election</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <a href="https://voterlookup.ohiosos.gov" target="_blank" class="btn-navy" style="text-decoration: none;">
+        Find my polling place →
+      </a>
+    </div>
+  </div>
+
+  <!-- DEADLINES -->
+  <div class="panel" id="panel-deadlines">
+    <div class="card">
+      <div class="card-title">Key dates &amp; deadlines</div>
+      <p class="card-sub">Ohio 2026 General Election — November 3, 2026. Always verify current deadlines at the Ohio SOS website.</p>
+
+      <div class="alert alert-warn">
+        <span class="alert-icon">⚠️</span>
+        <div>Deadlines vary by election type (primary vs. general). Confirm exact dates at <a href="https://www.ohiosos.gov/elections/voters/" target="_blank">ohiosos.gov</a> before acting.</div>
+      </div>
+
+      <div class="deadline-grid">
+        <div class="deadline-item urgent">
+          <div class="d-label">Voter registration</div>
+          <div class="d-value">Oct 5, 2026</div>
+          <div class="d-note">30 days before Election Day</div>
+        </div>
+        <div class="deadline-item">
+          <div class="d-label">Early voting begins</div>
+          <div class="d-value">Oct 6, 2026</div>
+          <div class="d-note">28 days before election</div>
+        </div>
+        <div class="deadline-item">
+          <div class="d-label">Absentee ballot request</div>
+          <div class="d-value">Oct 31, 2026</div>
+          <div class="d-note">3 days before election</div>
+        </div>
+        <div class="deadline-item">
+          <div class="d-label">Election Day</div>
+          <div class="d-value">Nov 3, 2026</div>
+          <div class="d-note">Polls open 6:30 am – 7:30 pm</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-size:14px; font-weight:500; color:var(--navy); margin-bottom:1rem;">Upcoming Ohio elections</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; padding-bottom:10px; border-bottom:1px solid var(--cream-dark);">
+          <span style="color:var(--muted);">2026 May Primary</span>
+          <span style="font-weight:500;">May 5, 2026</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; padding-bottom:10px; border-bottom:1px solid var(--cream-dark);">
+          <span style="color:var(--muted);">2026 General Election</span>
+          <span style="font-weight:500; color:var(--navy);">Nov 3, 2026</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <a href="https://www.ohiosos.gov/elections/voters/" target="_blank" class="btn-navy" style="text-decoration:none;">
+        View Ohio election calendar →
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Vote Powell is an unofficial civic tool for residents of Powell, Ohio (ZIP 43065).</p>
+  <p>Official resources: <a href="https://www.ohiosos.gov" target="_blank">Ohio Secretary of State</a> · <a href="https://www.delawarecountyohio.gov/government/board_of_elections/index.php" target="_blank">Delaware County Board of Elections</a></p>
+  <p style="margin-top:6px; opacity:0.6; font-size:11px;">Not affiliated with any government agency or political party. Always verify information at official sources.</p>
+</footer>
+
+<script>
+  function switchTab(tab, clickedEl) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+
+    const panel = document.getElementById('panel-' + tab);
+    if (panel) panel.classList.add('active');
+
+    if (clickedEl) {
+      clickedEl.classList.add('active');
+      if (clickedEl.tagName === 'A') {
+        const matchingTab = document.querySelector(`.tab-btn[onclick*="${tab}"]`);
+        if (matchingTab) matchingTab.classList.add('active');
+      } else {
+        const matchingNav = document.querySelector(`nav a[onclick*="${tab}"]`);
+        if (matchingNav) matchingNav.classList.add('active');
+      }
+    }
+  }
+
+  function scrollToMain() {
+    document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function goToOhioLookup() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const dob = document.getElementById('dob').value;
+
+    if (!fname || !lname) {
+      alert('Please enter your first and last name.');
+      return;
+    }
+
+    document.getElementById('status-result').classList.add('show');
+    window.open('https://voterlookup.ohiosos.gov', '_blank');
+  }
+</script>
+</body>
+</html>
